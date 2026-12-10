@@ -20,6 +20,7 @@ Answers must come ONLY from the user's own documents, with citations.
 - Validate all input with zod. Parameterised SQL only (no string-built queries).
 - Passwords: bcrypt (cost 12). Auth: signed JWT in an httpOnly, SameSite=Lax cookie (not localStorage). Login errors never reveal whether an email exists.
 - Limit upload size and file type; check the real file type, not just the extension.
+- All Gemini calls go through src/gemini.ts only (retries, fallback model, timeout). Never log or return the API key; never put it in a URL.
 - Secrets only in `.env` (gitignored). Keep `.env.example` updated.
 - Small commits, one concern each, clear messages.
 

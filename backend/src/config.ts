@@ -8,6 +8,19 @@ const schema = z.object({
   FRONTEND_ORIGIN: z.string().default("http://localhost:3000"),
   BACKEND_PORT: z.coerce.number().default(4000),
   NODE_ENV: z.string().default("development"),
+
+  GEMINI_API_KEY: z.string().min(1, "GEMINI_API_KEY is required (see .env.example)"),
+  GEMINI_CHAT_MODEL: z.string().min(1, "GEMINI_CHAT_MODEL is required (see .env.example)"),
+  GEMINI_EMBED_MODEL: z.string().min(1, "GEMINI_EMBED_MODEL is required (see .env.example)"),
+  // Optional second model, used only if the main one keeps failing (for example, overloaded).
+  GEMINI_FALLBACK_MODEL: z.string().optional(),
+  // Must equal the vector(768) column in db/init.sql, otherwise inserts would fail.
+  EMBED_DIM: z.coerce
+    .number()
+    .default(768)
+    .refine((n) => n === 768, "EMBED_DIM must be 768 to match the database column"),
+  // Wait before the first retry; doubles each time. Tests make it tiny.
+  GEMINI_RETRY_BASE_MS: z.coerce.number().default(1000),
 });
 
 export const config = schema.parse(process.env);
