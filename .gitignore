@@ -3,4 +3,6 @@ node_modules/
 backend/node_modules/
 backend/dist/
 storage/
+.next/
+frontend/.next/
 *.log
