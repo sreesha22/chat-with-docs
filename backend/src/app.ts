@@ -6,6 +6,7 @@ import { config } from "./config.js";
 import { pool } from "./db.js";
 import { authRouter } from "./routes/auth.js";
 import { documentsRouter } from "./routes/documents.js";
+import { chatRouter } from "./routes/chat.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
 // The app is built here, but not started. index.ts starts it, tests import it.
@@ -27,5 +28,6 @@ app.get("/health", async (_req, res) => {
 
 app.use("/auth", authRouter);
 app.use("/documents", documentsRouter);
+app.use("/chat", chatRouter);
 
 app.use(errorHandler);
