@@ -1,9 +1,6 @@
-node_modules/
-dist/
-.next/
 .env
-.env.*
-!.env.example
-uploads/
+node_modules/
+backend/node_modules/
+backend/dist/
+storage/
 *.log
-.DS_Store

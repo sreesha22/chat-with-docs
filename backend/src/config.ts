@@ -8,6 +8,7 @@ const schema = z.object({
   FRONTEND_ORIGIN: z.string().default("http://localhost:3000"),
   BACKEND_PORT: z.coerce.number().default(4000),
   NODE_ENV: z.string().default("development"),
+  DOCUMENT_STORAGE_DIR: z.string().default("./storage"),
 
   GEMINI_API_KEY: z.string().min(1, "GEMINI_API_KEY is required (see .env.example)"),
   GEMINI_CHAT_MODEL: z.string().min(1, "GEMINI_CHAT_MODEL is required (see .env.example)"),

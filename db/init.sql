@@ -20,6 +20,7 @@ CREATE TABLE documents (
   error        TEXT,
   page_count   INT,
   content_hash TEXT,
+  storage_path TEXT,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (user_id, filename)
 );

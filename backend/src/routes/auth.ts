@@ -42,6 +42,7 @@ function setAuthCookie(res: Response, userId: string) {
     httpOnly: true, // JavaScript in the browser cannot read it (protects against XSS theft)
     sameSite: "lax", // not sent on cross-site POSTs (protects against CSRF)
     secure: config.NODE_ENV === "production",
+    path: "/",
     maxAge: WEEK_MS,
   });
 }
